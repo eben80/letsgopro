@@ -1,7 +1,6 @@
 ## Ignore Visual Studio / .NET build artifacts
 [Bb]in/
 [Oo]bj/
-[Pp]ublish/
 .vs/
 *.user
 *.suo
