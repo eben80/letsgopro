@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GoProMediaManager.App/GoProMediaManager.App.csproj" />
+    <Project Path="src/GoProMediaManager.Core/GoProMediaManager.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GoProMediaManager.Tests/GoProMediaManager.Tests.csproj" />
+  </Folder>
+</Solution>
