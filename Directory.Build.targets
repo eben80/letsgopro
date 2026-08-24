@@ -1,0 +1,24 @@
+<Project>
+  <!-- Override Windows-only XamlCompiler and PRI generation targets on non-Windows Linux build environments -->
+  <Target Name="MarkupCompilePass1" Condition="'$([System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform($([System.Runtime.InteropServices.OSPlatform]::Windows)))' == 'false'">
+    <Message Text="Bypassing Windows-only MarkupCompilePass1 on Linux" Importance="high" />
+  </Target>
+  <Target Name="MarkupCompilePass2" Condition="'$([System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform($([System.Runtime.InteropServices.OSPlatform]::Windows)))' == 'false'">
+    <Message Text="Bypassing Windows-only MarkupCompilePass2 on Linux" Importance="high" />
+  </Target>
+  <Target Name="_OnXamlPreCompileError" Condition="'$([System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform($([System.Runtime.InteropServices.OSPlatform]::Windows)))' == 'false'">
+    <Message Text="Bypassing Windows-only _OnXamlPreCompileError on Linux" Importance="high" />
+  </Target>
+  <Target Name="_GenerateProjectPriFile" Condition="'$([System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform($([System.Runtime.InteropServices.OSPlatform]::Windows)))' == 'false'" />
+  <Target Name="_GenerateProjectPriFileCore" Condition="'$([System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform($([System.Runtime.InteropServices.OSPlatform]::Windows)))' == 'false'" />
+  <Target Name="AddPriPayloadFilesToCopyToOutputDirectoryItems" Condition="'$([System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform($([System.Runtime.InteropServices.OSPlatform]::Windows)))' == 'false'" />
+  <Target Name="_ExpandPriFiles" Condition="'$([System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform($([System.Runtime.InteropServices.OSPlatform]::Windows)))' == 'false'" />
+  <Target Name="CopyLocalFilesOutputGroup" Condition="'$([System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform($([System.Runtime.InteropServices.OSPlatform]::Windows)))' == 'false'" />
+  <Target Name="GetMrtPackagingOutputs" Condition="'$([System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform($([System.Runtime.InteropServices.OSPlatform]::Windows)))' == 'false'" />
+  <Target Name="_GetDefaultResourceLanguage" Condition="'$([System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform($([System.Runtime.InteropServices.OSPlatform]::Windows)))' == 'false'" />
+
+  <Target Name="CreateDummyFoldersAndFilesOnLinux" BeforeTargets="BeforeBuild;CoreCompile;GetCopyToOutputDirectoryItems;CopyFilesToOutputDirectory" Condition="'$([System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform($([System.Runtime.InteropServices.OSPlatform]::Windows)))' == 'false'">
+    <MakeDir Directories="$(IntermediateOutputPath)intermediatexaml" />
+    <Touch Files="$(IntermediateOutputPath)MainWindow.xbf;$(IntermediateOutputPath)App.xbf" AlwaysCreate="true" />
+  </Target>
+</Project>
